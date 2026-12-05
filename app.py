@@ -14,13 +14,60 @@ DB_PATH = APP_DIR / "proposalku.db"
 TEMPLATES = {
     "Proposal Kegiatan": ["Latar Belakang", "Tujuan", "Nama dan Tema Kegiatan", "Waktu dan Tempat", "Sasaran Peserta", "Susunan Panitia", "Rencana Pelaksanaan", "Penutup"],
     "Proposal Usaha": ["Ringkasan Usaha", "Latar Belakang", "Produk atau Jasa", "Analisis Pasar", "Strategi Pemasaran", "Rencana Operasional", "Proyeksi Keuangan", "Penutup"],
-    "Proposal Sponsorship": ["Latar Belakang", "Profil Kegiatan", "Tujuan", "Target Audiens", "Paket Sponsorship", "Benefit Sponsor", "Penutup"],
+    "Proposal Sponsorship": ["Latar Belakang", "Profil Kegiatan", "Tujuan", "Target Audiens", "Paket Sponsorship", "Benefit Sponsor", "Rencana Publikasi", "Penutup"],
     "Proposal Penelitian": ["Pendahuluan", "Rumusan Masalah", "Tujuan Penelitian", "Manfaat Penelitian", "Tinjauan Pustaka", "Metode Penelitian", "Jadwal Penelitian", "Penutup"],
-    "Proposal Pengajuan Dana": ["Latar Belakang", "Maksud dan Tujuan", "Rencana Kegiatan", "Rincian Anggaran", "Penutup"],
+    "Proposal Pengajuan Dana": ["Latar Belakang", "Maksud dan Tujuan", "Profil Pengajuan", "Rencana Kegiatan", "Rincian Anggaran", "Jadwal Pelaksanaan", "Manfaat dan Dampak", "Penutup"],
     "Proposal Pendidikan": ["Pendahuluan", "Dasar Pemikiran", "Tujuan", "Sasaran", "Program", "Jadwal", "Anggaran", "Penutup"],
     "Proposal Organisasi": ["Pendahuluan", "Landasan Kegiatan", "Tujuan", "Bentuk Kegiatan", "Pelaksana", "Jadwal", "Anggaran", "Penutup"],
-    "Proposal Umum": ["Pendahuluan", "Latar Belakang", "Maksud dan Tujuan", "Rencana Pelaksanaan", "Anggaran", "Penutup"],
+    "Proposal Umum": ["Pendahuluan", "Latar Belakang", "Maksud dan Tujuan", "Gambaran Proposal", "Rencana Pelaksanaan", "Sasaran dan Manfaat", "Anggaran", "Penutup"],
 }
+
+
+def generate_section_text(category, title, heading, index):
+    """Menyusun draf awal dari pola teks lokal, tanpa AI/API."""
+    subject = title.strip() or "kegiatan/program yang diusulkan"
+    subject = subject[0].lower() + subject[1:] if subject else subject
+    patterns = {
+        "Latar Belakang": f"{subject.capitalize()} merupakan gagasan yang disusun sebagai respons terhadap kebutuhan dan peluang yang ada. Proposal ini menjadi dasar perencanaan agar pelaksanaan berjalan terarah, terukur, dan memberikan manfaat nyata bagi pihak terkait.",
+        "Pendahuluan": f"Dokumen ini disusun untuk menguraikan rencana {subject} secara sistematis, mulai dari dasar pemikiran, tujuan, pelaksanaan, hingga kebutuhan pendukung.",
+        "Tujuan": f"Tujuan utama {subject} adalah mencapai hasil yang telah direncanakan secara efektif. Tujuan khusus akan disesuaikan dengan kebutuhan, sasaran, dan indikator keberhasilan program.",
+        "Maksud dan Tujuan": f"Pengajuan {subject} dimaksudkan sebagai landasan pelaksanaan dan koordinasi. Tujuannya adalah memastikan kegiatan atau program berjalan sesuai rencana serta menghasilkan manfaat yang dapat dievaluasi.",
+        "Nama dan Tema Kegiatan": f"Nama kegiatan: {title or '................................'}. Tema kegiatan ditetapkan selaras dengan tujuan dan karakter kegiatan, yaitu {subject}.",
+        "Waktu dan Tempat": "Pelaksanaan direncanakan pada tanggal dan waktu yang akan ditetapkan, bertempat di lokasi yang sesuai dengan kebutuhan kegiatan. Jadwal final akan dikonfirmasi oleh penyelenggara.",
+        "Sasaran Peserta": f"Sasaran {subject} adalah kelompok atau pihak yang relevan dengan tujuan program. Jumlah, kriteria peserta, dan mekanisme keikutsertaan ditentukan oleh panitia atau pengelola.",
+        "Susunan Panitia": "Susunan panitia disiapkan berdasarkan kebutuhan pelaksanaan, meliputi penanggung jawab, ketua, sekretaris, bendahara, dan seksi-seksi terkait. Nama personel serta tugas masing-masing akan dilengkapi sebelum kegiatan.",
+        "Rencana Pelaksanaan": f"Pelaksanaan {subject} dilakukan melalui tahap persiapan, koordinasi, pelaksanaan inti, dan evaluasi. Setiap tahap dilengkapi penanggung jawab serta jadwal agar kegiatan berjalan tertib.",
+        "Penutup": f"Demikian proposal {subject} disusun sebagai bahan pertimbangan dan acuan pelaksanaan. Dukungan serta kerja sama dari pihak terkait sangat diharapkan agar rencana ini dapat terlaksana dengan baik.",
+        "Ringkasan Usaha": f"Proposal usaha ini memaparkan rencana {subject}, termasuk gambaran produk atau layanan, target pasar, operasional, dan perkiraan kebutuhan sumber daya.",
+        "Produk atau Jasa": f"Produk atau jasa yang direncanakan dalam {subject} akan dikembangkan dengan memperhatikan kualitas, kebutuhan konsumen, nilai manfaat, dan daya saing.",
+        "Analisis Pasar": "Analisis pasar mencakup identifikasi calon pelanggan, kebutuhan konsumen, kondisi pesaing, peluang, serta risiko. Data lapangan perlu ditambahkan untuk memperkuat kelayakan usaha.",
+        "Strategi Pemasaran": f"Pemasaran {subject} direncanakan melalui promosi yang sesuai dengan target konsumen, pemanfaatan kanal digital maupun langsung, serta evaluasi efektivitas penjualan.",
+        "Rencana Operasional": "Operasional meliputi proses kerja, sumber daya, peralatan, lokasi, jadwal, dan pembagian tanggung jawab. Rincian teknis disesuaikan dengan skala kegiatan atau usaha.",
+        "Proyeksi Keuangan": "Proyeksi keuangan memuat estimasi modal awal, biaya operasional, pendapatan, arus kas, dan perkiraan titik impas. Angka harus disesuaikan dengan hasil perhitungan aktual.",
+        "Profil Kegiatan": f"{subject.capitalize()} merupakan kegiatan yang dirancang dengan identitas, latar, dan rangkaian program yang akan dijelaskan lebih lanjut pada dokumen ini.",
+        "Target Audiens": f"Audiens utama {subject} adalah kelompok yang memiliki keterkaitan dengan tema dan tujuan kegiatan. Profil serta estimasi jumlah audiens akan ditentukan berdasarkan data penyelenggara.",
+        "Paket Sponsorship": "Paket sponsorship dapat disusun dalam beberapa tingkatan dengan nilai kontribusi dan fasilitas promosi yang jelas. Besaran paket akan disesuaikan dengan kebutuhan dan kesepakatan.",
+        "Benefit Sponsor": "Manfaat bagi sponsor dapat berupa pencantuman logo, penyebutan nama, ruang promosi, publikasi media, atau bentuk apresiasi lain sesuai paket dan kesepakatan.",
+        "Rencana Publikasi": f"Publikasi {subject} direncanakan melalui media informasi yang relevan sebelum, selama, dan setelah kegiatan, dengan memperhatikan jadwal serta identitas sponsor.",
+        "Rumusan Masalah": f"Rumusan masalah dalam kajian {subject} disusun untuk mengidentifikasi persoalan utama, faktor yang memengaruhi, dan pertanyaan yang akan dijawab melalui penelitian.",
+        "Tujuan Penelitian": f"Penelitian mengenai {subject} bertujuan memperoleh pemahaman yang sistematis berdasarkan data dan metode yang dapat dipertanggungjawabkan.",
+        "Manfaat Penelitian": "Hasil penelitian diharapkan memberikan manfaat teoretis bagi pengembangan pengetahuan dan manfaat praktis bagi pihak yang berkaitan dengan topik penelitian.",
+        "Tinjauan Pustaka": f"Tinjauan pustaka {subject} memuat teori, konsep, serta hasil penelitian terdahulu yang relevan. Sumber ilmiah yang valid perlu dicantumkan dan disitasi.",
+        "Metode Penelitian": "Metode penelitian menjelaskan pendekatan, subjek atau objek, teknik pengumpulan data, instrumen, serta cara analisis yang digunakan untuk menjawab rumusan masalah.",
+        "Jadwal Penelitian": "Jadwal penelitian disusun dalam tahapan persiapan, pengumpulan data, analisis, penyusunan laporan, dan revisi, dengan tanggal yang disesuaikan dengan kalender penelitian.",
+        "Manfaat dan Dampak": f"Pelaksanaan {subject} diharapkan memberi manfaat kepada sasaran dan menghasilkan dampak positif yang dapat diamati serta dievaluasi.",
+        "Rincian Anggaran": "Rincian anggaran disusun berdasarkan kebutuhan yang relevan, volume, harga satuan, dan jumlah biaya. Setiap pengeluaran harus memiliki dasar perhitungan yang jelas.",
+        "Anggaran": "Anggaran mencakup kebutuhan utama dan pendukung pelaksanaan. Rincian biaya, sumber dana, serta total anggaran disesuaikan dengan perhitungan pada tabel anggaran.",
+        "Jadwal": "Jadwal kegiatan mencantumkan tahapan, waktu pelaksanaan, dan penanggung jawab agar proses berjalan sesuai target.",
+        "Sasaran": f"Sasaran program {subject} ditetapkan secara jelas berdasarkan kebutuhan dan karakteristik penerima manfaat.",
+        "Program": f"Program {subject} dirancang dalam kegiatan-kegiatan terukur yang mendukung pencapaian tujuan, dilengkapi waktu, pelaksana, dan indikator hasil.",
+        "Dasar Pemikiran": f"Dasar pemikiran penyusunan {subject} berangkat dari kebutuhan untuk merencanakan program secara terstruktur, efisien, dan sesuai tujuan organisasi.",
+        "Landasan Kegiatan": "Landasan kegiatan mengacu pada kebutuhan, kebijakan, hasil musyawarah, atau ketentuan organisasi yang relevan. Dasar resmi dapat ditambahkan sesuai konteks.",
+        "Bentuk Kegiatan": f"Bentuk kegiatan {subject} disesuaikan dengan tujuan, sasaran, sumber daya, dan kondisi pelaksanaan.",
+        "Pelaksana": "Pelaksana program ditetapkan oleh pihak yang berwenang dengan pembagian tugas, koordinasi, dan tanggung jawab yang jelas.",
+        "Gambaran Proposal": f"Proposal ini menjelaskan rencana {subject}, ruang lingkup, pihak yang terlibat, kebutuhan sumber daya, serta hasil yang diharapkan.",
+    }
+    return patterns.get(heading, f"Bagian {heading.lower()} menjelaskan hal-hal yang berkaitan dengan {subject}. Lengkapi uraian, data pendukung, langkah kerja, dan informasi spesifik sesuai kebutuhan proposal.")
 
 def db():
     con = sqlite3.connect(DB_PATH)
@@ -109,17 +156,23 @@ with st.sidebar:
 if page == "Buat Proposal":
     c1,c2 = st.columns([2,1])
     with c1:
-        category = st.selectbox("Template proposal", list(TEMPLATES))
-        title = st.text_input("Judul proposal", placeholder="Contoh: Pengajuan Kegiatan Bakti Sosial")
+        category = st.selectbox("Template proposal", list(TEMPLATES), key="proposal_category")
+        title = st.text_input("Judul proposal", placeholder="Contoh: Pengajuan Kegiatan Bakti Sosial", key="proposal_title")
     with c2:
         author = st.text_input("Nama penyusun")
         institution = st.text_input("Instansi / organisasi")
     location_date = st.text_input("Tempat dan tanggal", placeholder="Bogor, 5 Desember 2026")
     st.subheader("Isi proposal")
     section_data = []
+    section_signature = f"{category}||{title.strip()}"
+    if st.session_state.get("_autofill_signature") != section_signature and title.strip():
+        for idx, heading in enumerate(TEMPLATES[category]):
+            st.session_state[f"sec_{category}_{idx}"] = generate_section_text(category, title, heading, idx)
+        st.session_state["_autofill_signature"] = section_signature
+        st.toast("Draf 8 bagian proposal terisi otomatis. Silakan periksa dan sesuaikan.", icon="✨")
     for idx, heading in enumerate(TEMPLATES[category]):
         with st.expander(f"Bagian {idx+1} — {heading}", expanded=(idx==0)):
-            body = st.text_area(heading, key=f"sec_{category}_{idx}", height=110, placeholder=f"Tuliskan isi bagian {heading.lower()}...")
+            body = st.text_area(heading, key=f"sec_{category}_{idx}", height=130, placeholder=f"Isi bagian {heading.lower()} akan terisi setelah judul ditulis...")
             section_data.append((heading, body))
     st.subheader("Rencana anggaran")
     count = st.number_input("Jumlah item anggaran", min_value=0, max_value=40, value=3, step=1)
