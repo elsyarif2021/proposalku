@@ -23,6 +23,18 @@ TEMPLATES = {
 }
 
 
+
+BUDGET_PRESETS = {
+    "Proposal Kegiatan": ["Konsumsi peserta", "Konsumsi panitia", "Perlengkapan kegiatan", "ATK dan dokumentasi", "Transportasi", "Publikasi", "Kebersihan dan keamanan", "Dana cadangan"],
+    "Proposal Usaha": ["Bahan baku / stok awal", "Peralatan usaha", "Kemasan", "Sewa tempat", "Promosi dan pemasaran", "Transportasi / pengiriman", "Operasional", "Dana cadangan"],
+    "Proposal Sponsorship": ["Produksi acara", "Perlengkapan dan dekorasi", "Publikasi dan media", "Konsumsi", "Dokumentasi", "Transportasi", "Administrasi", "Dana cadangan"],
+    "Proposal Penelitian": ["Alat dan bahan penelitian", "Pengumpulan data", "Transportasi lapangan", "Instrumen penelitian", "Pengolahan data", "Referensi dan literatur", "Penyusunan laporan", "Dana cadangan"],
+    "Proposal Pengajuan Dana": ["Kebutuhan utama program", "Perlengkapan", "Konsumsi", "Transportasi", "Publikasi", "Administrasi", "Pelaksanaan", "Dana cadangan"],
+    "Proposal Pendidikan": ["Bahan pembelajaran", "Perlengkapan pendidikan", "Narasumber / pelatih", "Konsumsi", "Transportasi", "Media dan publikasi", "Administrasi", "Dana cadangan"],
+    "Proposal Organisasi": ["Perlengkapan organisasi", "Konsumsi", "Transportasi", "Publikasi", "Sewa tempat", "Dokumentasi", "Administrasi", "Dana cadangan"],
+    "Proposal Umum": ["Kebutuhan utama", "Perlengkapan", "Konsumsi", "Transportasi", "Publikasi", "Operasional", "Administrasi", "Dana cadangan"],
+}
+
 def generate_section_text(category, title, heading, index):
     """Menyusun draf awal dari pola teks lokal, tanpa AI/API."""
     subject = title.strip() or "kegiatan/program yang diusulkan"
@@ -175,7 +187,17 @@ if page == "Buat Proposal":
             body = st.text_area(heading, key=f"sec_{category}_{idx}", height=130, placeholder=f"Isi bagian {heading.lower()} akan terisi setelah judul ditulis...")
             section_data.append((heading, body))
     st.subheader("Rencana anggaran")
-    count = st.number_input("Jumlah item anggaran", min_value=0, max_value=40, value=3, step=1)
+    st.caption("Uraian anggaran dibuat otomatis berdasarkan jenis proposal. Sesuaikan nama item, volume, dan harga satuan; total dihitung otomatis.")
+    budget_signature = f"{category}||{title.strip()}"
+    if st.session_state.get("_budget_signature") != budget_signature:
+        default_items = BUDGET_PRESETS.get(category, BUDGET_PRESETS["Proposal Umum"])
+        for i, item_name in enumerate(default_items):
+            st.session_state[f"budget_name_{i}"] = item_name
+            st.session_state[f"budget_qty_{i}"] = 1.0
+            st.session_state[f"budget_price_{i}"] = 0
+        st.session_state["budget_count"] = len(default_items)
+        st.session_state["_budget_signature"] = budget_signature
+    count = st.number_input("Jumlah item anggaran", min_value=0, max_value=40, value=int(st.session_state.get("budget_count", 8)), step=1, key="budget_count")
     budget = []
     total = 0
     for i in range(int(count)):
